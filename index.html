@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Miko dan Kiko: Sahabat Lingkungan Bersih</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #c8e6c9 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-title {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Animasi Halaman */
+        .page-card {
+            display: none;
+            animation: fadeInScale 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+        .page-card.active {
+            display: flex;
+        }
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.96) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        /* Animasi Melayang */
+        .float-slow {
+            animation: float 4s ease-in-out infinite;
+        }
+        .float-delay {
+            animation: float 4.5s ease-in-out 1.2s infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        /* Custom Scrollbar untuk kotak konten panjang */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #86efac;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #4ade80;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-2 sm:p-4 md:p-6">
+
+    <!-- Container Utama Storybook -->
+    <div class="w-full max-w-6xl mx-auto flex flex-col gap-4">
+        
+        <!-- Header Bar -->
+        <header class="flex flex-wrap items-center justify-between bg-white/90 backdrop-blur-md px-5 py-3 rounded-2xl shadow-md border-b-4 border-emerald-400">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 text-xl shadow-inner">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-emerald-800 leading-tight">Petualangan Miko & Kiko</h1>
+                    <p class="text-xs sm:text-sm text-emerald-600 font-semibold">Digital Storybook SD Kelas 1–3</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 mt-2 sm:mt-0">
+                <span id="page-indicator" class="bg-amber-100 text-amber-800 font-bold px-4 py-1.5 rounded-full text-sm border border-amber-300 shadow-sm">
+                    Halaman 1 / 11
+                </span>
+                <button onclick="toggleMenuModal()" class="bg-sky-500 hover:bg-sky-600 text-white px-3 py-1.5 rounded-full text-sm font-bold shadow transition active:scale-95">
+                    <i class="fa-solid fa-list-ul mr-1"></i> Daftar Isi
+                </button>
+            </div>
+        </header>
+
+        <!-- Bingkai Buku (Rasio 16:9 pada desktop) -->
+        <main class="relative w-full bg-white rounded-3xl shadow-2xl border-4 border-white overflow-hidden aspect-auto lg:aspect-[16/9] min-h-[520px] flex flex-col">
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2 bg-slate-100">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 transition-all duration-500" style="width: 9%;"></div>
+            </div>
+
+            <!-- Kumpulan Halaman -->
+            <div class="relative flex-1 w-full h-full">
+
+                <!-- HALAMAN 1: SAMPUL -->
+                <section class="page-card active w-full h-full flex-col items-center justify-center text-center p-6 sm:p-10 bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-200 relative overflow-hidden" data-page="1">
+                    <!-- Hiasan Awan & Kupu-kupu -->
+                    <div class="absolute top-6 left-10 text-white/80 text-6xl float-slow"><i class="fa-solid fa-cloud"></i></div>
+                    <div class="absolute top-12 right-16 text-white/70 text-5xl float-delay"><i class="fa-solid fa-cloud"></i></div>
+                    <div class="absolute top-10 left-1/2 -translate-x-1/2 text-amber-400 text-7xl drop-shadow-md animate-pulse"><i class="fa-solid fa-sun"></i></div>
+                    <div class="absolute bottom-4 left-6 text-emerald-600 text-6xl opacity-80"><i class="fa-solid fa-tree"></i></div>
+                    <div class="absolute bottom-4 right-6 text-emerald-700 text-6xl opacity-80"><i class="fa-solid fa-tree"></i></div>
+
+                    <!-- Badge Edukasi -->
+                    <div class="z-10 bg-white/90 text-emerald-700 font-bold px-4 py-1.5 rounded-full shadow-md mb-4 border-2 border-emerald-300 text-sm">
+                        <i class="fa-solid fa-seedling mr-1"></i> Pendidikan Karakter: Menjaga Kebersihan Lingkungan
+                    </div>
+
+                    <!-- Judul Besar -->
+                    <h1 class="z-10 text-3xl sm:text-5xl md:text-6xl font-bold text-emerald-800 drop-shadow-sm tracking-wide leading-tight">
+                        PETUALANGAN <span class="text-sky-600">MIKO</span> & <span class="text-amber-600">KIKO</span>
+                    </h1>
+                    <h2 class="z-10 text-xl sm:text-3xl font-bold text-emerald-700 mt-2 mb-6 bg-white/70 px-6 py-2 rounded-2xl shadow-sm">
+                        "Sahabat Lingkungan Bersih"
+                    </h2>
+
+                    <!-- Ilustrasi SVG Karakter Miko & Kiko -->
+                    <div class="z-10 flex items-end justify-center gap-8 sm:gap-14 my-2">
+                        <!-- Miko (Kucing Putih, Mata Biru, Syal Hijau) -->
+                        <div class="flex flex-col items-center float-slow">
+                            <svg class="w-32 h-32 sm:w-40 sm:h-40 drop-shadow-xl" viewBox="0 0 200 200">
+                                <!-- Telinga -->
+                                <polygon points="55,75 45,25 85,55" fill="#ffffff" stroke="#cbd5e1" stroke-width="4" stroke-linejoin="round"/>
+                                <polygon points="58,68 52,36 78,56" fill="#fda4af"/>
+                                <polygon points="145,75 155,25 115,55" fill="#ffffff" stroke="#cbd5e1" stroke-width="4" stroke-linejoin="round"/>
+                                <polygon points="142,68 148,36 122,56" fill="#fda4af"/>
+                                <!-- Badan -->
+                                <ellipse cx="100" cy="155" rx="42" ry="38" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
+                                <!-- Kepala -->
+                                <ellipse cx="100" cy="95" rx="52" ry="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
+                                <!-- Syal Hijau -->
+                                <rect x="62" y="128" width="76" height="18" rx="9" fill="#10b981" stroke="#047857" stroke-width="3"/>
+                                <path d="M120 140 L138 168 L122 172 L108 144 Z" fill="#10b981" stroke="#047857" stroke-width="3" stroke-linejoin="round"/>
+                                <!-- Mata Bulat Biru -->
+                                <circle cx="80" cy="90" r="10" fill="#2563eb"/>
+                                <circle cx="77" cy="87" r="3.5" fill="#ffffff"/>
+                                <circle cx="120" cy="90" r="10" fill="#2563eb"/>
+                                <circle cx="117" cy="87" r="3.5" fill="#ffffff"/>
+                                <!-- Hidung & Mulut -->
+                                <polygon points="95,103 105,103 100,109" fill="#f43f5e"/>
+                                <path d="M90,113 Q100,122 110,113" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Pipi Merona -->
+                                <ellipse cx="68" cy="103" rx="7" ry="4" fill="#fecdd3" opacity="0.8"/>
+                                <ellipse cx="132" cy="103" rx="7" ry="4" fill="#fecdd3" opacity="0.8"/>
+                            </svg>
+                            <span class="bg-emerald-600 text-white font-bold px-4 py-1 rounded-full text-sm shadow -mt-2">MIKO</span>
+                        </div>
+
+                        <!-- Kiko (Kucing Hitam, Mata Kuning, Syal Merah) -->
+                        <div class="flex flex-col items-center float-delay">
+                            <svg class="w-32 h-32 sm:w-40 sm:h-40 drop-shadow-xl" viewBox="0 0 200 200">
+                                <!-- Telinga -->
+                                <polygon points="55,75 45,25 85,55" fill="#1e293b" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+                                <polygon points="58,68 52,36 78,56" fill="#fda4af" opacity="0.7"/>
+                                <polygon points="145,75 155,25 115,55" fill="#1e293b" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+                                <polygon points="142,68 148,36 122,56" fill="#fda4af" opacity="0.7"/>
+                                <!-- Badan -->
+                                <ellipse cx="100" cy="155" rx="42" ry="38" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+                                <!-- Kepala -->
+                                <ellipse cx="100" cy="95" rx="52" ry="44" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+                                <!-- Syal Merah -->
+                                <rect x="62" y="128" width="76" height="18" rx="9" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>
+                                <path d="M80 140 L62 168 L78 172 L92 144 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+                                <!-- Mata Bulat Kuning -->
+                                <circle cx="80" cy="90" r="10" fill="#facc15"/>
+                                <circle cx="80" cy="90" r="4.5" fill="#0f172a"/>
+                                <circle cx="77" cy="87" r="2.5" fill="#ffffff"/>
+                                <circle cx="120" cy="90" r="10" fill="#facc15"/>
+                                <circle cx="120" cy="90" r="4.5" fill="#0f172a"/>
+                                <circle cx="117" cy="87" r="2.5" fill="#ffffff"/>
+                                <!-- Hidung & Mulut -->
+                                <polygon points="95,103 105,103 100,109" fill="#fb7185"/>
+                                <path d="M90,113 Q100,124 110,113" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                            <span class="bg-red-500 text-white font-bold px-4 py-1 rounded-full text-sm shadow -mt-2">KIKO</span>
+                        </div>
+                    </div>
+
+                    <button onclick="goToPage(2)" class="z-10 mt-6 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg px-8 py-3 rounded-full shadow-lg border-b-4 border-emerald-700 transition active:scale-95 flex items-center gap-2">
+                        Mulai Membaca <i class="fa-solid fa-circle-play"></i>
+                    </button>
+                </section>
+
+                <!-- HALAMAN 2: PAGI YANG CERIA -->
+                <section class="page-card w-full h-full flex-col md:flex-row" data-page="2">
+                    <div class="w-full md:w-1/2 bg-gradient-to-br from-sky-200 to-emerald-200 p-6 flex flex-col items-center justify-center relative overflow-hidden min-h-[260px]">
+                        <div class="absolute top-6 right-8 text-amber-400 text-6xl animate-pulse"><i class="fa-solid fa-sun"></i></div>
+                        <div class="absolute top-14 left-8 text-pink-400 text-3xl float-slow"><i class="fa-solid fa-bug"></i></div>
+                        <div class="flex items-end gap-4 z-10">
+                            <div class="text-7xl sm:text-8xl float-slow" title="Miko">🐱</div>
+                            <div class="text-7xl sm:text-8xl float-delay" title="Kiko">🐈‍⬛</div>
+                        </div>
+                        <div class="mt-4 flex gap-3 text-4xl">
+                            <span>🌸</span><span>🌳</span><span>🌼</span><span>🦋</span><span>🌻</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 p-6 sm:p-10 flex flex-col justify-center bg-white">
+                        <span class="text-emerald-600 font-bold tracking-wider uppercase text-xs sm:text-sm mb-1">Halaman 2 • Pagi yang Ceria</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">Bermain di Taman Hijau</h2>
+                        <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">
+                            Pagi yang cerah! Miko dan Kiko bermain bersama di taman dekat rumah mereka. Taman terlihat indah dengan pepohonan rindang dan bunga warna-warni. Mereka sangat senang menikmati udara segar.
+                        </p>
+                        <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-2xl shadow-sm">
+                            <p class="font-bold text-amber-700 text-sm mb-1"><i class="fa-solid fa-comment-dots mr-1"></i> Kiko (Kucing Hitam):</p>
+                            <p class="text-slate-700 italic">"Wah, segar sekali udara pagi ini, Miko!"</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HALAMAN 3: SAMPAH DI MANA-MANA -->
+                <section class="page-card w-full h-full flex-col md:flex-row" data-page="3">
+                    <div class="w-full md:w-1/2 bg-gradient-to-br from-emerald-100 to-amber-100 p-6 flex flex-col items-center justify-center relative min-h-[260px]">
+                        <div class="flex items-end gap-6 z-10">
+                            <div class="flex flex-col items-center">
+                                <span class="text-7xl sm:text-8xl">🐱</span>
+                                <span class="bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded-full mt-1">Miko (Terkejut)</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-7xl sm:text-8xl">🐈‍⬛</span>
+                                <span class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full mt-1">Kiko</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex items-center gap-3 bg-white/80 px-5 py-2 rounded-full shadow border border-amber-200">
+                            <span class="text-3xl">🍬</span>
+                            <span class="text-3xl">🧃</span>
+                            <span class="text-sm font-bold text-amber-700">Bungkus sampah dibuang sembarangan!</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 p-6 sm:p-10 flex flex-col justify-center bg-white">
+                        <span class="text-amber-600 font-bold tracking-wider uppercase text-xs sm:text-sm mb-1">Halaman 3 • Sampah di Mana-mana</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">Bungkus Kecil yang Terlempar</h2>
+                        <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">
+                            Kiko selesai makan makanan ringan lalu membuang bungkusnya sembarangan ke atas rumput. Miko melihat perbuatan Kiko dan langsung menegurnya.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl">
+                                <p class="font-bold text-emerald-700 text-sm">Miko:</p>
+                                <p class="text-slate-700 italic">"Kiko, mengapa kamu membuang sampah sembarangan?"</p>
+                            </div>
+                            <div class="bg-red-50 border-l-4 border-red-400 p-3 rounded-r-xl">
+                                <p class="font-bold text-red-700 text-sm">Kiko:</p>
+                                <p class="text-slate-700 italic">"Ah, hanya satu bungkus kecil, Miko!"</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HALAMAN 4: NASIHAT DARI MIKO -->
+                <section class="page-card w-full h-full flex-col md:flex-row" data-page="4">
+                    <div class="w-full md:w-1/2 bg-gradient-to-br from-sky-100 to-indigo-100 p-6 flex flex-col items-center justify-center relative min-h-[260px]">
+                        <div class="bg-white p-5 rounded-3xl shadow-lg border-2 border-sky-200 max-w-xs text-center">
+                            <div class="text-5xl mb-2">1️⃣ + 1️⃣ + 1️⃣ = 🏔️</div>
+                            <p class="font-bold text-sky-800 text-sm">Jika semua orang membuang 1 sampah, taman akan menjadi penuh sampah!</p>
+                        </div>
+                        <div class="flex items-center gap-6 mt-6">
+                            <span class="text-6xl">🐱</span>
+                            <span class="text-4xl text-sky-500"><i class="fa-solid fa-lightbulb"></i></span>
+                            <span class="text-6xl">🐈‍⬛</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 p-6 sm:p-10 flex flex-col justify-center bg-white">
+                        <span class="text-sky-600 font-bold tracking-wider uppercase text-xs sm:text-sm mb-1">Halaman 4 • Nasihat dari Miko</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">Penjelasan yang Bijak</h2>
+                        <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">
+                            Miko menjelaskan dengan lembut bahwa sampah yang dibuang sembarangan dapat membuat lingkungan kotor dan tidak nyaman untuk semua orang.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl">
+                                <p class="font-bold text-emerald-700 text-sm">Miko:</p>
+                                <p class="text-slate-700 italic">"Walaupun hanya satu, jika semua orang melakukan hal yang sama, taman kita akan menjadi kotor."</p>
+                            </div>
+                            <div class="bg-red-50 border-l-4 border-red-400 p-3 rounded-r-xl">
+                                <p class="font-bold text-red-700 text-sm">Kiko:</p>
+                                <p class="text-slate-700 italic">"Oh, begitu ya, Miko?"</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HALAMAN 5: AKIBAT LINGKUNGAN KOTOR -->
+                <section class="page-card w-full h-full flex-col md:flex-row" data-page="5">
+                    <div class="w-full md:w-1/2 bg-gradient-to-br from-slate-200 to-amber-200 p-6 flex flex-col items-center justify-center relative min-h-[260px]">
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="bg-white/90 p-3 rounded-2xl shadow">
+                                <div class="text-4xl mb-1">🌧️</div>
+                                <p class="text-xs font-bold text-slate-700">Selokan Tersumbat</p>
+                            </div>
+                            <div class="bg-white/90 p-3 rounded-2xl shadow">
+                                <div class="text-4xl mb-1">🤢</div>
+                                <p class="text-xs font-bold text-slate-700">Bau Tak Sedap</p>
+                            </div>
+                            <div class="bg-white/90 p-3 rounded-2xl shadow">
+                                <div class="text-4xl mb-1">🦟</div>
+                                <p class="text-xs font-bold text-slate-700">Sarang Penyakit</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 text-6xl animate-bounce">🗑️</div>
+                    </div>
+                    <div class="w-full md:w-1/2 p-6 sm:p-10 flex flex-col justify-center bg-white">
+                        <span class="text-rose-600 font-bold tracking-wider uppercase text-xs sm:text-sm mb-1">Halaman 5 • Akibat Lingkungan Kotor</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">Bahaya Sampah Berserakan</h2>
+                        <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">
+                            Sampah yang berserakan dapat menyumbat saluran air, menimbulkan bau tidak sedap, dan mengundang berbagai hewan pembawa penyakit seperti lalat dan nyamuk.
+                        </p>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-2xl shadow-sm">
+                            <p class="font-bold text-red-700 text-sm mb-1">Kiko:</p>
+                            <p class="text-slate-700 italic">"Wah, ternyata lingkungan kotor bisa membawa banyak masalah!"</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HALAMAN 6: BELAJAR MEMILAH SAMPAH -->
+                <section class="page-card w-full h-full flex-col p-6 sm:p-8 bg-gradient-to-b from-white to-emerald-50 overflow-y-auto custom-scroll" data-page="6">
+                    <div class="text-center mb-5">
+                        <span class="text-emerald-600 font-bold tracking-wider uppercase text-xs sm:text-sm">Halaman 6 • Belajar Memilah Sampah</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Kenali 3 Warna Tempat Sampah!</h2>
+                        <p class="text-slate-600 mt-1 text-sm sm:text-base">Miko mengajarkan Kiko untuk membuang dan memilah sampah sesuai jenisnya.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 flex-1 items-center">
+                        <!-- Tong Hijau -->
+                        <div class="bg-emerald-500 text-white p-5 rounded-3xl shadow-lg border-b-8 border-emerald-700 text-center transform hover:-translate-y-1 transition">
+                            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 text-3xl">
+                                <i class="fa-solid fa-apple-whole"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">HIJAU</h3>
+                            <p class="bg-emerald-700/60 rounded-full py-1 px-3 text-xs font-bold inline-block mb-3">SAMPAH ORGANIK</p>
+                            <p class="text-sm text-emerald-50">Sisa makanan, daun kering, kulit buah, dan ranting pohon yang mudah membusuk.</p>
+                        </div>
+
+                        <!-- Tong Kuning -->
+                        <div class="bg-amber-400 text-slate-900 p-5 rounded-3xl shadow-lg border-b-8 border-amber-600 text-center transform hover:-translate-y-1 transition">
+                            <div class="w-16 h-16 bg-white/40 rounded-full flex items-center justify-center mx-auto mb-3 text-3xl">
+                                <i class="fa-solid fa-bottle-water"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">KUNING</h3>
+                            <p class="bg-amber-600/30 rounded-full py-1 px-3 text-xs font-bold inline-block mb-3">SAMPAH ANORGANIK</p>
+                            <p class="text-sm text-slate-800">Botol plastik, bungkus makanan ringan, kaleng, dan kertas yang sulit terurai.</p>
+                        </div>
+
+                        <!-- Tong Merah -->
+                        <div class="bg-rose-500 text-white p-5 rounded-3xl shadow-lg border-b-8 border-rose-700 text-center transform hover:-translate-y-1 transition">
+                            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 text-3xl">
+                                <i class="fa-solid fa-battery-half"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-1">MERAH</h3>
+                            <p class="bg-rose-700/60 rounded-full py-1 px-3 text-xs font-bold inline-block mb-3">BAHAN BERBAHAYA (B3)</p>
+                            <p class="text-sm text-rose-50">Baterai bekas, pecahan kaca, kaleng semprot, dan bahan kimia berbahaya.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HALAMAN 7: SAATNYA BERAKSI -->
+                <section class="page-card w-full h-full flex-col md:flex-row" data-page="7">
+                    <div class="w-full md:w-1/2 bg-gradient-to-br from-emerald-200 to-teal-200 p-6 flex flex-col items-center justify-center relative min-h-[260px]">
+                        <div class="flex items-center gap-4 text-7xl sm:text-8xl mb-4">
+                            <span class="float-slow">🧤</span>
+                            <span class="float-delay">🧹</span>
+                        </div>
+                        <div class="bg-white/90 px-5 py-3 rounded-2xl shadow text-center">
+                            <p class="font-bold text-teal-800 text-sm">Miko & Kiko memakai sarung tangan dan penjepit sampah!</p>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 p-6 sm:p-10 flex flex-col justify-center bg-white">
+                        <span class="text-teal-600 font-bold tracking-wider uppercase text-xs sm:text-sm mb-1">Halaman 7 • Saatnya Beraksi!</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">Membersihkan Taman Bersama</h2>
+                        <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">
+                            Miko dan Kiko mulai membersihkan taman bersama-sama. Mereka mengambil sampah dengan alat penjepit dan memakai sarung tangan agar tangan tetap bersih.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-red-50 border-l-4 border-red-400 p-3 rounded-r-xl">
+                                <p class="font-bold text-red-700 text-sm">Kiko:</p>
+                                <p class="text-slate-700 italic">"Sekarang aku mengerti! Menjaga kebersihan adalah tanggung jawab kita bersama!"</p>
+                            </div>
+                            <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl">
+                                <p class="font-bold text-emerald-700 text-sm">Miko:</p>
+                                <p class="text-slate-700 italic">"Betul sekali, Kiko!"</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HALAMAN 8: GOTONG ROYONG -->
+                <section class="page-card w-full h-full flex-col md:flex-row" data-page="8">
+                    <div class="w-full md:w-1/2 bg-gradient-to-br from-amber-100 to-emerald-200 p-6 flex flex-col items-center justify-center relative min-h-[260px]">
+                        <div class="flex flex-wrap justify-center gap-4 text-6xl sm:text-7xl">
+                            <span class="float-slow" title="Kelinci">🐰</span>
+                            <span class="float-delay" title="Burung">🐦</span>
+                            <span class="float-slow" title="Tupai">🐿️</span>
+                        </div>
+                        <div class="mt-5 flex items-center gap-3 text-4xl">
+                            <span>🐱</span><span>❤️</span><span>🐈‍⬛</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 p-6 sm:p-10 flex flex-col justify-center bg-white">
+                        <span class="text-emerald-600 font-bold tracking-wider uppercase text-xs sm:text-sm mb-1">Halaman 8 • Gotong Royong</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">Bekerja Sama Itu Menyenangkan!</h2>
+                        <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">
+                            Melihat semangat Miko dan Kiko, beberapa teman hewan ikut membantu membersihkan taman. Ada kelinci, burung, dan tupai. Mereka bekerja sama menyapu, mengumpulkan sampah, dan merapikan tanaman.
+                        </p>
+                        <div class="bg-sky-50 border-l-4 border-sky-400 p-4 rounded-r-2xl shadow-sm">
+                            <p class="font-bold text-sky-700 text-sm mb-1">Kelinci Kecil:</p>
+                            <p class="text-slate-700 italic">"Biar aku bantu memasukkan daun dan ranting ini ke tong sampah organik hijau ya!"</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HALAMAN 9: JANJI SAHABAT LINGKUNGAN -->
+                <section class="page-card w-full h-full flex-col md:flex-row" data-page="9">
+                    <div class="w-full md:w-1/2 bg-gradient-to-br from-emerald-100 via-sky-100 to-emerald-200 p-6 flex flex-col items-center justify-center relative min-h-[260px]">
+                        <div class="text-6xl mb-3 animate-bounce">✨</div>
+                        <div class="flex items-center gap-6 text-7xl sm:text-8xl">
+                            <span>🐱</span>
+                            <span>🤝</span>
+                            <span>🐈‍⬛</span>
+                        </div>
+                        <div class="mt-4 flex gap-2 text-3xl">
+                            <span>🌷</span><span>🌻</span><span>🌺</span><span>🌼</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 p-6 sm:p-10 flex flex-col justify-center bg-white">
+                        <span class="text-emerald-600 font-bold tracking-wider uppercase text-xs sm:text-sm mb-1">Halaman 9 • Janji Sahabat Lingkungan</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">Taman Kembali Bersih & Indah</h2>
+                        <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">
+                            Taman kini bersih, indah, dan nyaman. Miko dan Kiko tersenyum bangga dan membuat sebuah janji bersama.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-xl">
+                                <p class="font-bold text-emerald-700 text-sm">Miko:</p>
+                                <p class="text-slate-700 italic">"Mulai sekarang, kita harus menjaga kebersihan setiap hari!"</p>
+                            </div>
+                            <div class="bg-red-50 border-l-4 border-red-400 p-3 rounded-r-xl">
+                                <p class="font-bold text-red-700 text-sm">Kiko:</p>
+                                <p class="text-slate-700 italic">"Aku berjanji tidak akan membuang sampah sembarangan lagi!"</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HALAMAN 10: PENUTUP & PESAN MORAL -->
+                <section class="page-card w-full h-full flex-col items-center justify-center p-6 sm:p-10 bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-center overflow-y-auto custom-scroll" data-page="10">
+                    <span class="bg-white/20 px-4 py-1 rounded-full text-xs font-bold tracking-wider uppercase mb-3">Halaman 10 • Penutup & Pesan Moral</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold mb-6 drop-shadow">
+                        "LINGKUNGAN BERSIH, HIDUP SEHAT, HATI SENANG!"
+                    </h2>
+                    
+                    <div class="bg-white/95 text-slate-800 rounded-3xl p-6 max-w-2xl w-full shadow-2xl text-left">
+                        <h3 class="font-bold text-emerald-700 text-lg mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-star text-amber-400"></i> 5 Pesan Moral Petualangan Ini:
+                        </h3>
+                        <ul class="space-y-2 text-sm sm:text-base font-semibold text-slate-700">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i> Buanglah sampah selalu pada tempatnya.</li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i> Jagalah kebersihan lingkungan rumah, sekolah, dan tempat umum.</li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i> Biasakan hidup bersih setiap hari.</li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i> Ajak teman untuk bergotong royong.</li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i> Kebersihan adalah tanggung jawab kita bersama.</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="goToPage(11)" class="mt-6 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-8 py-3 rounded-full shadow-lg border-b-4 border-amber-600 transition active:scale-95">
+                        Lanjut ke Kuis & Tantangan 7 Hari <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </section>
+
+                <!-- HALAMAN 11: AKTIVITAS, KUIS & TANTANGAN 7 HARI -->
+                <section class="page-card w-full h-full flex-col p-5 sm:p-7 bg-slate-50 overflow-y-auto custom-scroll" data-page="11">
+                    <div class="text-center mb-4">
+                        <span class="text-emerald-600 font-bold uppercase text-xs tracking-wider">Aktivitas Interaktif Siswa</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Ayo Uji Pemahaman & Tantangan!</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <!-- Kuis Pemahaman -->
+                        <div class="bg-white p-5 rounded-2xl shadow border border-slate-200">
+                            <h3 class="font-bold text-sky-700 text-lg mb-3"><i class="fa-solid fa-circle-question mr-1"></i> Kuis Pemahaman Cerita</h3>
+                            <div class="space-y-4 text-sm">
+                                <div>
+                                    <p class="font-bold text-slate-800 mb-2">1. Mengapa Miko menegur Kiko saat di taman?</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="checkQuiz(1, false, this)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg font-semibold transition">Karena Kiko berlari cepat</button>
+                                        <button onclick="checkQuiz(1, true, this)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg font-semibold transition">Karena membuang sampah sembarangan</button>
+                                    </div>
+                                    <p id="quiz-msg-1" class="text-xs font-bold mt-1 hidden"></p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-800 mb-2">2. Warna tempat sampah untuk botol plastik adalah...</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="checkQuiz(2, false, this)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg font-semibold transition">Hijau (Organik)</button>
+                                        <button onclick="checkQuiz(2, true, this)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg font-semibold transition">Kuning (Anorganik)</button>
+                                        <button onclick="checkQuiz(2, false, this)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg font-semibold transition">Merah (B3)</button>
+                                    </div>
+                                    <p id="quiz-msg-2" class="text-xs font-bold mt-1 hidden"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tantangan 7 Hari Checklist -->
+                        <div class="bg-white p-5 rounded-2xl shadow border border-slate-200">
+                            <h3 class="font-bold text-emerald-700 text-lg mb-3"><i class="fa-solid fa-calendar-check mr-1"></i> Tantangan 7 Hari Kebersihan</h3>
+                            <div class="space-y-2 text-sm text-slate-700">
+                                <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-emerald-50 rounded-lg">
+                                    <input type="checkbox" class="w-4 h-4 accent-emerald-500 rounded"> <span><b>Hari 1:</b> Buang semua sampah ke tempat sampah.</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-emerald-50 rounded-lg">
+                                    <input type="checkbox" class="w-4 h-4 accent-emerald-500 rounded"> <span><b>Hari 2:</b> Rapikan meja belajar sendiri.</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-emerald-50 rounded-lg">
+                                    <input type="checkbox" class="w-4 h-4 accent-emerald-500 rounded"> <span><b>Hari 3:</b> Bantu orang tua menyapu lantai rumah.</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-emerald-50 rounded-lg">
+                                    <input type="checkbox" class="w-4 h-4 accent-emerald-500 rounded"> <span><b>Hari 4:</b> Pilah sampah plastik dan kertas.</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-emerald-50 rounded-lg">
+                                    <input type="checkbox" class="w-4 h-4 accent-emerald-500 rounded"> <span><b>Hari 5:</b> Bersihkan area bermain setelah selesai.</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-emerald-50 rounded-lg">
+                                    <input type="checkbox" class="w-4 h-4 accent-emerald-500 rounded"> <span><b>Hari 6:</b> Siram tanaman dan bersihkan daun gugur.</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-emerald-50 rounded-lg">
+                                    <input type="checkbox" class="w-4 h-4 accent-emerald-500 rounded"> <span><b>Hari 7:</b> Ajak teman peduli lingkungan!</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner Motivasi -->
+                    <div class="mt-5 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 p-4 rounded-2xl text-center shadow font-bold text-base sm:text-lg">
+                        🌟 "Aku Anak Hebat, Aku Peduli Lingkungan!" 🌟
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Tombol Navigasi Bawah -->
+        <nav class="flex items-center justify-between gap-4">
+            <button id="prev-btn" onclick="prevPage()" class="flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-bold px-5 py-3 rounded-2xl shadow-md border-b-4 border-slate-300 transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed">
+                <i class="fa-solid fa-chevron-left"></i> Sebelumnya
+            </button>
+
+            <div class="hidden sm:flex items-center gap-1.5" id="dots-container">
+                <!-- Indikator titik dibuat otomatis oleh JS -->
+            </div>
+
+            <button id="next-btn" onclick="nextPage()" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-5 py-3 rounded-2xl shadow-md border-b-4 border-emerald-700 transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed">
+                Selanjutnya <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- Modal Daftar Isi -->
+    <div id="menu-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-emerald-200">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-emerald-800"><i class="fa-solid fa-book-open mr-2"></i> Daftar Halaman</h3>
+                <button onclick="toggleMenuModal()" class="text-slate-400 hover:text-slate-700 text-2xl">&times;</button>
+            </div>
+            <div class="grid grid-cols-1 gap-2 max-h-80 overflow-y-auto custom-scroll pr-1 text-sm font-semibold">
+                <button onclick="goToPage(1); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl hover:bg-emerald-50 text-slate-700">1. Sampul: Petualangan Miko & Kiko</button>
+                <button onclick="goToPage(2); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl hover:bg-emerald-50 text-slate-700">2. Pagi yang Ceria</button>
+                <button onclick="goToPage(3); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl hover:bg-emerald-50 text-slate-700">3. Sampah di Mana-mana</button>
+                <button onclick="goToPage(4); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl hover:bg-emerald-50 text-slate-700">4. Nasihat dari Miko</button>
+                <button onclick="goToPage(5); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl hover:bg-emerald-50 text-slate-700">5. Akibat Lingkungan Kotor</button>
+                <button onclick="goToPage(6); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl hover:bg-emerald-50 text-slate-700">6. Belajar Memilah Sampah</button>
+                <button onclick="goToPage(7); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl hover:bg-emerald-50 text-slate-700">7. Saatnya Beraksi</button>
+                <button onclick="goToPage(8); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl hover:bg-emerald-50 text-slate-700">8. Gotong Royong</button>
+                <button onclick="goToPage(9); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl hover:bg-emerald-50 text-slate-700">9. Janji Sahabat Lingkungan</button>
+                <button onclick="goToPage(10); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl hover:bg-emerald-50 text-slate-700">10. Penutup & Pesan Moral</button>
+                <button onclick="goToPage(11); toggleMenuModal()" class="text-left px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800">11. Kuis & Tantangan 7 Hari</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const totalPages = 11;
+        let currentPage = 1;
+
+        // Inisialisasi titik navigasi
+        const dotsContainer = document.getElementById('dots-container');
+        for (let i = 1; i <= totalPages; i++) {
+            const dot = document.createElement('button');
+            dot.className = `w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === 1 ? 'bg-emerald-500 w-6' : 'bg-slate-300 hover:bg-emerald-300'}`;
+            dot.onclick = () => goToPage(i);
+            dot.setAttribute('aria-label', `Halaman ${i}`);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateUI() {
+            // Tampilkan halaman aktif
+            document.querySelectorAll('.page-card').forEach(page => {
+                page.classList.remove('active');
+                if (parseInt(page.dataset.page) === currentPage) {
+                    page.classList.add('active');
+                }
+            });
+
+            // Update indikator halaman & progress bar
+            document.getElementById('page-indicator').innerText = `Halaman ${currentPage} / ${totalPages}`;
+            document.getElementById('progress-bar').style.width = `${(currentPage / totalPages) * 100}%`;
+
+            // Update tombol Prev / Next
+            document.getElementById('prev-btn').disabled = currentPage === 1;
+            document.getElementById('next-btn').disabled = currentPage === totalPages;
+
+            // Update titik indikator
+            const dots = dotsContainer.children;
+            for (let i = 0; i < dots.length; i++) {
+                if (i + 1 === currentPage) {
+                    dots[i].className = 'w-6 h-2.5 rounded-full bg-emerald-500 transition-all duration-300';
+                } else {
+                    dots[i].className = 'w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-emerald-300 transition-all duration-300';
+                }
+            }
+        }
+
+        function goToPage(num) {
+            if (num >= 1 && num <= totalPages) {
+                currentPage = num;
+                updateUI();
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                updateUI();
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                updateUI();
+            }
+        }
+
+        function toggleMenuModal() {
+            const modal = document.getElementById('menu-modal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+
+        // Logika Kuis Interaktif
+        function checkQuiz(questionNumber, isCorrect, btn) {
+            const msgEl = document.getElementById(`quiz-msg-${questionNumber}`);
+            const parent = btn.parentElement;
+            
+            // Reset tombol di pertanyaan yang sama
+            Array.from(parent.children).forEach(b => {
+                b.className = 'px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg font-semibold transition';
+            });
+
+            msgEl.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
+            if (isCorrect) {
+                btn.className = 'px-3 py-1.5 bg-emerald-500 text-white rounded-lg font-semibold transition shadow';
+                msgEl.innerText = '🎉 Benar sekali! Hebat!';
+                msgEl.classList.add('text-emerald-600');
+            } else {
+                btn.className = 'px-3 py-1.5 bg-rose-500 text-white rounded-lg font-semibold transition shadow';
+                msgEl.innerText = '😊 Belum tepat, coba pilih jawaban lain ya!';
+                msgEl.classList.add('text-rose-600');
+            }
+        }
+
+        // Dukungan tombol panah keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') prevPage();
+        });
+
+        // Init
+        updateUI();
+    </script>
+</body>
+</html>
